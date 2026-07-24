@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events - EaseEve</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="brand">EaseEve</a>
+</nav>
+
+<!-- EVENTS SECTION -->
+<section class="events-section">
+  <h2 class="section-title">Browse Events</h2>
+  
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search events..." oninput="filterEvents()">
+    <select id="sortSelect" onchange="filterEvents()">
+      <option value="default">Sort by</option>
+      <option value="date">Date</option>
+      <option value="seats">Available Seats</option>
+    </select>
+  </div>
+
+  <div class="event-grid" id="allEvents"></div>
+</section>
+
+<!-- TICKET MODAL -->
+<div id="ticketModal" class="modal">
+  <div class="modal-content" style="max-width: 500px; padding: 0; overflow: hidden;">
+    <div style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); padding: 30px; text-align: center; color: white;">
+      <h3 style="margin: 0; font-size: 1.3rem; font-weight: 700;">Ticket Confirmed</h3>
+      <p style="margin: 5px 0 0 0; opacity: 0.9; font-size: 0.95rem;">Your entry pass is ready</p>
+    </div>
+
+    <div style="padding: 30px; background: white; color: #0f172a;">
+      <div style="text-align: center; margin-bottom: 25px;">
+        <p style="font-size: 0.85rem; color: #6366f1; font-weight: 600; margin: 0 0 5px 0;">EASEEVE EVENT TICKET</p>
+        <h2 id="ticketEventName" style="margin: 0; font-size: 1.5rem; font-weight: 700;">Event Name</h2>
+      </div>
+
+      <div style="border-top: 2px solid #e5e7eb; border-bottom: 2px solid #e5e7eb; padding: 20px 0; margin: 20px 0;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div>
+            <p style="margin: 0; font-size: 0.8rem; color: #6b7280; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Ticket #</p>
+            <p id="ticketNumber" style="margin: 8px 0 0 0; font-size: 1.3rem; font-weight: 700; font-family: monospace;">#000001</p>
+          </div>
+          <div>
+            <p style="margin: 0; font-size: 0.8rem; color: #6b7280; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Customer #</p>
+            <p id="customerNumber" style="margin: 8px 0 0 0; font-size: 1.3rem; font-weight: 700; font-family: monospace;">CUST-001</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin: 20px 0;">
+        <p style="margin: 0 0 10px 0; font-size: 0.8rem; color: #6b7280; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Event Date</p>
+        <p id="ticketDate" style="margin: 0; font-size: 1.1rem; font-weight: 600;">July 24, 2026</p>
+      </div>
+
+      <div style="margin: 20px 0; padding: 20px; background: #f3f4f6; border-radius: 8px; text-align: center;">
+        <p style="margin: 0 0 12px 0; font-size: 0.75rem; color: #6b7280; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Scan at Entry</p>
+        <div id="barcode" style="display: flex; justify-content: center; align-items: center; height: 60px; gap: 1px;">
+          <div style="width: 2px; height: 60px; background: #0f172a;"></div>
+          <div style="width: 1px; height: 50px; background: #0f172a;"></div>
+          <div style="width: 3px; height: 60px; background: #0f172a;"></div>
+          <div style="width: 2px; height: 40px; background: #0f172a;"></div>
+          <div style="width: 2px; height: 60px; background: #0f172a;"></div>
+          <div style="width: 1px; height: 45px; background: #0f172a;"></div>
+          <div style="width: 4px; height: 60px; background: #0f172a;"></div>
+          <div style="width: 1px; height: 55px; background: #0f172a;"></div>
+          <div style="width: 2px; height: 60px; background: #0f172a;"></div>
+          <div style="width: 2px; height: 48px; background: #0f172a;"></div>
+          <div style="width: 3px; height: 60px; background: #0f172a;"></div>
+          <div style="width: 1px; height: 50px; background: #0f172a;"></div>
+          <div style="width: 2px; height: 60px; background: #0f172a;"></div>
+        </div>
+        <p id="barcodeNumber" style="margin: 10px 0 0 0; font-size: 0.8rem; color: #6b7280; font-family: monospace; letter-spacing: 1px;">EV-2026-001</p>
+      </div>
+
+      <div style="margin-top: 25px;">
+        <button class="btn" style="width: 100%; margin-bottom: 10px;" onclick="downloadTicket()">Download Ticket</button>
+        <button class="btn btn-secondary" style="width: 100%;" onclick="closeModal('ticketModal')">Close</button>
+      </div>
+
+      <p style="margin: 15px 0 0 0; font-size: 0.75rem; color: #6b7280; text-align: center;">Save your ticket. Show it at the entrance.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2024 EaseEve. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
